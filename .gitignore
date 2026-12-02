@@ -1,0 +1,17 @@
+# Сборка
+build/
+dist/
+*.spec
+
+# Сгенерированные карты (кроме примера)
+*.html
+!demo.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# ОС
+Thumbs.db
+.DS_Store
