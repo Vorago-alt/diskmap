@@ -2,13 +2,15 @@
 
 Визуализатор занятого места на диске: сканирует папку и строит интерактивную карту (treemap) в одном автономном HTML-файле.
 
-Есть готовый `diskmap.exe` — Python для запуска не нужен. Исходник на Python прилагается, если захочется что-то поправить.
+Готовый `diskmap.exe` лежит в разделе [Releases](../../releases) — Python для запуска не нужен. Исходник прилагается, если захочется что-то поправить.
 
 ## Быстрый старт
 
+Скачай `diskmap.exe` из Releases и положи в любую папку.
+
 ```powershell
-.\dist\diskmap.exe "C:\Users\Artem" -o map.html --open
-.\dist\diskmap.exe D:\Games --duplicates --top 100
+.\diskmap.exe "C:\Users\Artem" -o map.html --open
+.\diskmap.exe D:\Games --duplicates --top 100
 ```
 
 - первый аргумент — что сканировать;
@@ -50,6 +52,15 @@ python diskmap.py D:\Games --duplicates --top 100
 
 ## Сборка .exe
 
+Автоматически: запушь тег `v*` — GitHub Actions соберёт `diskmap.exe` и прикрепит к релизу.
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Вручную:
+
 ```powershell
 python -m pip install pyinstaller
 python -m PyInstaller --onefile --name diskmap diskmap.py
@@ -73,7 +84,7 @@ python -m PyInstaller --onefile --name diskmap diskmap.py
 
 ```text
 diskmap.py   — исходник (сканер + генератор HTML)
-dist/        — собранный diskmap.exe
 demo.html    — пример результата (библиотека Python)
+.github/     — workflow сборки релиза
 README.md    — этот файл
 ```
